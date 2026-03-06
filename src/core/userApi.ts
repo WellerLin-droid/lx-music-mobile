@@ -3,10 +3,33 @@ import { addUserApi, getUserApiScript, removeUserApi as removeUserApiFromStore, 
 import { destroy, loadScript } from '@/utils/nativeModules/userApi'
 import { log as writeLog } from '@/utils/log'
 
+const BUILTIN_API_URL = 'https://cache.wellerlin.cloud/custom/LX_Music/api/index.js'
+
 
 export const setUserApi = async(apiId: string) => {
   global.lx.qualityList = {}
   setUserApiStatus(false, 'initing')
+
+  // 如果是内置源，则从远程 URL 加载脚本
+  if (apiId === 'builtin') {
+    try {
+      const response = await fetch(BUILTIN_API_URL)
+      const script = await response.text()
+      loadScript({
+        id: 'builtin',
+        name: '内置源',
+        description: '内置备用音乐源',
+        version: '1.0.0',
+        author: 'LX Music',
+        homepage: '',
+        script,
+      })
+      return
+    } catch (err: any) {
+      console.log('Load builtin api failed:', err.message)
+      throw err
+    }
+  }
 
   const target = state.list.find(api => api.id === apiId)
   if (!target) throw new Error('api not found')

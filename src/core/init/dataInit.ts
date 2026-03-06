@@ -24,13 +24,22 @@ import { TEMP_FILE_PATH } from '@/utils/tools'
 
 export default async(appSetting: LX.AppSetting) => {
   // await Promise.all([
-  //   initUserApi(), // 自定义API
+  //   initUserApi(), // 自定义 API
   // ]).catch(err => log.error(err))
-  void musicSdkInit() // 初始化音乐sdk
+  void musicSdkInit() // 初始化音乐 sdk
   bootLog('User list init...')
-  setUserList(await getUserLists()) // 获取用户列表
-  setDislikeInfo(await getDislikeInfo()) // 获取不喜欢列表
-  bootLog('User list inited.')
+  // 异步加载列表数据，避免阻塞启动
+  void getUserLists().then(lists => {
+    setUserList(lists)
+    bootLog('User list inited.')
+  })
+  void getDislikeInfo().then(info => {
+    setDislikeInfo(info)
+    bootLog('Dislike info inited.')
+  })
+  // setUserList(await getUserLists()) // 获取用户列表
+  // setDislikeInfo(await getDislikeInfo()) // 获取不喜欢列表
+  bootLog('User list init scheduled.')
   setNavActiveId((await getViewPrevState()).id)
   void unlink(TEMP_FILE_PATH)
   // await initPrevPlayInfo(appSetting).catch(err => log.error(err)) // 初始化上次的歌曲播放信息
