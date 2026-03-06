@@ -277,6 +277,7 @@
   "setting_basic_show_back_btn": "Show \"Back to Desktop\" button",
   "setting_basic_show_exit_btn": "Show \"Exit App\" button",
   "setting_basic_source": "Music API",
+  "setting_basic_source_builtin": "Builtin (Remote Fallback)",
   "setting_basic_source_direct": "Trial API",
   "setting_basic_source_status_failed": "Failed to initialize",
   "setting_basic_source_status_initing": "Initializing...",

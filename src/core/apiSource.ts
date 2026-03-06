@@ -17,11 +17,14 @@ export const setApiSource = (apiId: string) => {
       }
     })
   }
-  if (/^user_api/.test(apiId)) {
+
+  // 如果是内置源或用户 API，则使用 setUserApi 加载
+  if (apiId === 'builtin' || /^user_api/.test(apiId)) {
     setUserApi(apiId).catch(err => {
       if (!global.lx.apiInitPromise[1]) global.lx.apiInitPromise[2](false)
       console.log(err)
-      let api = apiSourceInfo.find(api => !api.disabled)
+      // 如果内置源失败，回退到第一个可用的内置源
+      let api = apiSourceInfo.find(api => !api.disabled && api.id !== 'builtin')
       if (!api) return
       if (api.id != settingState.setting['common.apiSource']) setApiSource(api.id)
     })
@@ -34,11 +37,10 @@ export const setApiSource = (apiId: string) => {
     // void setUserApiAction(apiId)
   }
 
-  if (apiId != settingState.setting['common.apiSource']) {
-    updateSetting({ 'common.apiSource': apiId })
-    requestAnimationFrame(() => {
-      global.state_event.apiSourceUpdated(apiId)
-    })
-  }
+  // 总是触发事件通知，确保初始化流程正确执行
+  updateSetting({ 'common.apiSource': apiId })
+  requestAnimationFrame(() => {
+    global.state_event.apiSourceUpdated(apiId)
+  })
 }
 

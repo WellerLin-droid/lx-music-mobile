@@ -27,6 +27,8 @@ const initial = async({ volume, playRate, cacheSize, isHandleAudioFocus, isEnabl
   global.lx.playerStatus.isIniting = true
   console.log('Cache Size', cacheSize * 1024)
   await migratePlayerCache()
+
+  // Android 15 兼容性配置
   await TrackPlayer.setupPlayer({
     maxCacheSize: cacheSize * 1024,
     maxBuffer: 1000,
@@ -34,6 +36,11 @@ const initial = async({ volume, playRate, cacheSize, isHandleAudioFocus, isEnabl
     handleAudioFocus: isHandleAudioFocus,
     audioOffload: isEnableAudioOffload,
     autoUpdateMetadata: false,
+    // Android 15 特定配置
+    android: {
+      // 使用与应用相同的 notification channel
+      appCompat: true,
+    },
   })
   global.lx.playerStatus.isInitialized = true
   global.lx.playerStatus.isIniting = false

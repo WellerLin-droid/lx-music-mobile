@@ -48,7 +48,9 @@ export default async() => {
   await initUserApi(setting)
   bootLog('User Api inited.')
 
-  setApiSource(setting['common.apiSource'])
+  // 如果用户没有选择源（空字符串或 null），则使用内置源
+  const apiSource = setting['common.apiSource'] || 'builtin'
+  setApiSource(apiSource)
   bootLog('Api inited.')
 
   registerPlaybackService()
