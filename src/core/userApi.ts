@@ -16,6 +16,7 @@ export const setUserApi = async(apiId: string) => {
       const response = await fetch(BUILTIN_API_URL)
       const script = await response.text()
       loadScript({
+        allowShowUpdateAlert: false,
         id: 'builtin',
         name: '内置源',
         description: '内置备用音乐源',
