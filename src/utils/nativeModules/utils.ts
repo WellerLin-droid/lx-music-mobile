@@ -99,3 +99,7 @@ export const requestIgnoreBatteryOptimization = async() => new Promise<boolean>(
     resolve(false)
   })
 })
+
+export const setAutoRotateScreen = (autoRotate: boolean) => {
+  UtilsModule.setAutoRotateScreen(autoRotate)
+}

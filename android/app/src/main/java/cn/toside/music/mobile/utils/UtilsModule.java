@@ -381,5 +381,18 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       }
     }).start();
   }
+
+  @ReactMethod
+  public void setAutoRotateScreen(boolean autoRotate) {
+    final Activity activity = getCurrentActivity();
+    if (activity == null) return;
+
+    activity.runOnUiThread(() -> {
+      int orientation = autoRotate 
+        ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+      activity.setRequestedOrientation(orientation);
+    });
+  }
 }
 
