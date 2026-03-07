@@ -1,5 +1,10 @@
 {
-  "version": "1.8.1-WellerLin.1",
-  "desc": "欢迎使用 LX Music Mobile（Wellerlin Edition）！\n\n- 优化部分操作逻辑\n- 内置聚合API音乐源（在线更新）\n\n感谢原作者 lyswhut 的开源贡献！",
-  "history": []
+  "version": "1.8.1-WellerLin.2",
+  "desc": "欢迎使用 LX Music Mobile（Wellerlin Edition）！\n\n- 新增播放列表入口\n- 优化歌曲切换逻辑\n- 移除歌曲预加载\n- 增加屏幕旋转控制设置\n- 优化高版本安卓系统兼容性，并调整最低支持Android 13+\n- 修复部分已知问题\n\n感谢原作者 lyswhut 的开源贡献！",
+  "history": [
+    {
+      "version": "1.8.1-WellerLin.1",
+      "desc": "欢迎使用 LX Music Mobile（Wellerlin Edition）！\n\n- 优化部分操作逻辑\n- 内置聚合API音乐源（在线更新）\n\n感谢原作者 lyswhut 的开源贡献！"
+    }
+  ]
 }
