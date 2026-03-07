@@ -1,7 +1,7 @@
 {
   "name": "lx-music-mobile",
-  "version": "1.8.1",
-  "versionCode": 73,
+  "version": "1.8.1-WellerLin.1",
+  "versionCode": 74,
   "private": true,
   "scripts": {
     "dev": "react-native run-android --active-arch-only",
@@ -28,21 +28,24 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lyswhut/lx-music-mobile.git"
+    "url": "git+https://github.com/WellerLin-droid/lx-music-mobile.git"
   },
   "keywords": [
     "music-player",
     "react-native-app"
   ],
   "author": {
-    "name": "lyswhut",
-    "email": "lyswhut@qq.com"
+    "name": "WellerLin",
+    "email": "liexiaole@163.com"
   },
+  "contributors": [
+    "lyswhut <lyswhut@qq.com> (Original Author)"
+  ],
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/lyswhut/lx-music-mobile/issues"
+    "url": "https://github.com/WellerLin-droid/lx-music-mobile/issues"
   },
-  "homepage": "https://github.com/lyswhut/lx-music-mobile#readme",
+  "homepage": "https://github.com/WellerLin-droid/lx-music-mobile#readme",
   "dependencies": {
     "@craftzdog/react-native-buffer": "^6.1.1",
     "@d11/react-native-fast-image": "^8.13.0",
@@ -65,7 +68,7 @@
     "react-native-pager-view": "6.7.1",
     "react-native-quick-base64": "^2.2.2",
     "react-native-quick-md5": "^3.0.9",
-    "react-native-track-player": "github:lyswhut/react-native-track-player#d4a062f76ba3d0c408e0f0827b721cc4bf46dffd",
+    "react-native-track-player": "^4.1.2",
     "react-native-vector-icons": "^10.2.0"
   },
   "devDependencies": {

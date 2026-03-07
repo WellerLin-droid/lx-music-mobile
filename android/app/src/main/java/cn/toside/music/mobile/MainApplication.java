@@ -1,5 +1,9 @@
 package cn.toside.music.mobile;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.os.Build;
 import com.facebook.react.PackageList;
 import com.facebook.react.flipper.ReactNativeFlipper;
 import com.reactnativenavigation.NavigationApplication;
@@ -68,5 +72,25 @@ public class MainApplication extends NavigationApplication {
       DefaultNewArchitectureEntryPoint.load();
     }
     ReactNativeFlipper.initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
+
+    // 创建通知渠道（Android 8.0+ 必需）
+    createNotificationChannel();
+  }
+
+  private void createNotificationChannel() {
+      String channelId = "lx_music_mobile_channel";
+      String channelName = "LX Music 通知";
+      String channelDescription = "用于显示音乐播放、桌面歌词等通知";
+      int importance = NotificationManager.IMPORTANCE_LOW;
+
+    NotificationChannel channel = new NotificationChannel(channelId, channelName, importance);
+    channel.setDescription(channelDescription);
+    channel.setShowBadge(false); // Disable badge
+    channel.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC); // Lockscreen visible
+
+    NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    if (notificationManager != null) {
+      notificationManager.createNotificationChannel(channel);
+    }
   }
 }

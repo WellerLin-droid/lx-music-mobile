@@ -228,8 +228,9 @@ const debouncePlay = debounceBackgroundTimer((musicInfo: LX.Player.PlayMusic) =>
 // 处理音乐播放
 const handlePlay = async() => {
   if (!isInitialized()) {
+    // 在播放器初始化前先检查电池优化权限，避免在播放时弹出导致卡死
+    await checkIgnoringBatteryOptimization()
     await checkNotificationPermission()
-    void checkIgnoringBatteryOptimization()
     await playerInitial({
       volume: settingState.setting['player.volume'],
       playRate: settingState.setting['player.playbackRate'],

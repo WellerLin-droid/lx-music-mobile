@@ -170,7 +170,9 @@ export const setVolume = async(num: number) => TrackPlayer.setVolume(num)
 export const setPlaybackRate = async(num: number) => TrackPlayer.setRate(num)
 export const updateNowPlayingTitles = async(duration: number, title: string, artist: string, album: string) => {
   console.log('set playing titles', duration, title, artist, album)
-  return TrackPlayer.updateNowPlayingTitles(duration, title, artist, album)
+  const currentTrack = await TrackPlayer.getCurrentTrack()
+  if (currentTrack == null) return
+  return TrackPlayer.updateMetadataForTrack(currentTrack, { duration, title, artist, album })
 }
 
 export const resetPlay = async() => Promise.all([setPause(), setCurrentTime(0)])
@@ -281,6 +283,12 @@ export const updateOptions = async(options = {
   // previousIcon: require('./previous-icon.png'),
   // nextIcon: require('./next-icon.png'),
   // icon: notificationIcon, // The notification icon
+
+  // Android 15 兼容性配置
+  android: {
+    // 确保前台服务类型正确设置
+    foregroundServiceType: 'mediaPlayback',
+  },
 }) => {
   return TrackPlayer.updateOptions(options)
 }
