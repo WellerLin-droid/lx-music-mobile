@@ -6,6 +6,42 @@ import { log as writeLog } from '@/utils/log'
 const BUILTIN_API_URL = 'https://cache.wellerlin.cloud/custom/LX_Music/api/index.js'
 
 
+/**
+ * 延迟指定毫秒数
+ * @param ms 毫秒数
+ */
+const delay = (ms: number): Promise<void> => {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+/**
+ * 使用指数退避策略重试异步操作
+ * @param fn 要重试的异步函数
+ * @param maxRetries 最大重试次数
+ * @param baseDelay 基础延迟时间 (毫秒)
+ */
+const retryWithExponentialBackoff = async<T>(
+  fn: () => Promise<T>,
+  maxRetries: number = 3,
+  baseDelay: number = 1000
+): Promise<T> => {
+  let lastError: Error
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn()
+    } catch (err: any) {
+      lastError = err
+      if (attempt < maxRetries) {
+        // 指数退避：delay = baseDelay * 2^attempt
+        const backoffDelay = baseDelay * Math.pow(2, attempt)
+        console.log(`Retry attempt ${attempt + 1}/${maxRetries} after ${backoffDelay}ms due to error:`, err.message)
+        await delay(backoffDelay)
+      }
+    }
+  }
+  throw lastError!
+}
+
 export const setUserApi = async(apiId: string) => {
   global.lx.qualityList = {}
   setUserApiStatus(false, 'initing')
@@ -13,8 +49,15 @@ export const setUserApi = async(apiId: string) => {
   // 如果是内置源，则从远程 URL 加载脚本
   if (apiId === 'builtin') {
     try {
-      const response = await fetch(BUILTIN_API_URL)
-      const script = await response.text()
+      // 使用指数退避重试机制，最多重试 3 次
+      const script = await retryWithExponentialBackoff(async() => {
+        const response = await fetch(BUILTIN_API_URL)
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`)
+        }
+        return await response.text()
+      }, 3, 1000) // 最大重试 3 次，基础延迟 1 秒
+
       loadScript({
         allowShowUpdateAlert: false,
         id: 'builtin',
@@ -27,7 +70,7 @@ export const setUserApi = async(apiId: string) => {
       })
       return
     } catch (err: any) {
-      console.log('Load builtin api failed:', err.message)
+      console.log('Load builtin api failed after retries:', err.message)
       throw err
     }
   }
