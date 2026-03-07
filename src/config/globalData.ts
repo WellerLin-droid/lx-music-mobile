@@ -51,6 +51,9 @@ global.lx = {
 
   gettingUrlId: '',
 
+  // 标记是否正在切换歌曲，避免在切换过程中误触发播放结束事件
+  isSwitchingTrack: false,
+
   qualityList: {},
   apis: {},
   apiInitPromise: [Promise.resolve(false), true, () => {}],

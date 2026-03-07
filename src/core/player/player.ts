@@ -140,11 +140,15 @@ export const setMusicUrl = (musicInfo: LX.Music.MusicInfo | LX.Download.ListItem
   void getMusicPlayUrl(musicInfo, isRefresh).then((url) => {
     if (!url) return
     setResource(musicInfo, url, playerState.progress.nowPlayTime)
+    // 资源设置完成后，清除切换标志
+    global.lx.isSwitchingTrack = false
   }).catch((err: any) => {
     console.log(err)
     setStatusText(err.message as string)
     global.app_event.error()
     addDelayNextTimeout()
+    // 出错时也清除切换标志
+    global.lx.isSwitchingTrack = false
   }).finally(() => {
     if (musicInfo === playerState.playMusicInfo.musicInfo) {
       global.lx.gettingUrlId = ''
@@ -254,6 +258,8 @@ const handlePlay = async() => {
 
   if (!musicInfo) return
 
+  // 标记开始切换歌曲
+  global.lx.isSwitchingTrack = true
   await setStop()
   global.app_event.pause()
 
