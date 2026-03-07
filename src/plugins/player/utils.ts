@@ -177,9 +177,11 @@ export const updateNowPlayingTitles = async(duration: number, title: string, art
 
 export const resetPlay = async() => Promise.all([setPause(), setCurrentTime(0)])
 
-export const isCached = async(url: string) => TrackPlayer.isCached(url)
-export const getCacheSize = async() => TrackPlayer.getCacheSize()
-export const clearCache = async() => TrackPlayer.clearCache()
+// Cache management methods have been removed from react-native-track-player
+// These methods are no longer available in the latest version
+// export const isCached = async(url: string) => TrackPlayer.isCached(url)
+// export const getCacheSize = async() => TrackPlayer.getCacheSize()
+// export const clearCache = async() => TrackPlayer.clearCache()
 export const migratePlayerCache = async() => {
   const newCachePath = privateStorageDirectoryPath + '/TrackPlayer'
   if (await existsFile(newCachePath)) return
@@ -194,18 +196,20 @@ export const migratePlayerCache = async() => {
   })
 }
 
-export const destroy = async() => {
-  if (global.lx.playerStatus.isIniting || !global.lx.playerStatus.isInitialized) return
-  await TrackPlayer.destroy()
-  global.lx.playerStatus.isInitialized = false
-}
+// Destroy method has been removed from react-native-track-player
+// Use reset() and remove all tracks instead if needed
+// export const destroy = async() => {
+//   if (global.lx.playerStatus.isIniting || !global.lx.playerStatus.isInitialized) return
+//   await TrackPlayer.destroy()
+//   global.lx.playerStatus.isInitialized = false
+// }
 
 type PlayStatus = 'None' | 'Ready' | 'Playing' | 'Paused' | 'Stopped' | 'Buffering' | 'Connecting'
 
 export const onStateChange = async(listener: (state: PlayStatus) => void) => {
   const sub = TrackPlayer.addEventListener(Event.PlaybackState, state => {
     let _state: PlayStatus
-    switch (state) {
+    switch (state.state) {
       case State.Ready:
         _state = 'Ready'
         break
@@ -276,7 +280,7 @@ export const updateOptions = async(options = {
     Capability.SkipToNext,
   ],
 
-  // Icons for the notification on Android (if you don't like the default ones)
+  // // Icons for the notification on Android (if you don't like the default ones)
   // playIcon: require('./play-icon.png'),
   // pauseIcon: require('./pause-icon.png'),
   // stopIcon: require('./stop-icon.png'),
@@ -284,10 +288,11 @@ export const updateOptions = async(options = {
   // nextIcon: require('./next-icon.png'),
   // icon: notificationIcon, // The notification icon
 
-  // Android 15 兼容性配置
+  // Android options
   android: {
-    // 确保前台服务类型正确设置
-    foregroundServiceType: 'mediaPlayback',
+    // alwaysPauseOnInterruption?: boolean,
+    // appKilledPlaybackBehavior?: AppKilledPlaybackBehavior,
+    // stopForegroundGracePeriod?: number,
   },
 }) => {
   return TrackPlayer.updateOptions(options)

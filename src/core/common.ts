@@ -1,6 +1,6 @@
 import { hideDesktopLyric } from './desktopLyric'
 import { exitApp as utilExitApp } from '@/utils/nativeModules/utils'
-import { destroy as destroyPlayer } from '@/plugins/player/utils'
+// import { destroy as destroyPlayer } from '@/plugins/player/utils'
 import { initSetting as initAppSetting } from '@/config/setting'
 import { setLanguage as applyLanguage } from '@/lang/i18n'
 
@@ -56,7 +56,7 @@ export const exitApp = (reason: string) => {
   isDestroying = true
   void Promise.all([
     hideDesktopLyric(),
-    destroyPlayer(),
+    // destroyPlayer(), // Destroy method has been removed from react-native-track-player
     hideDesktopLyricView(),
   ]).finally(() => {
     isDestroying = false

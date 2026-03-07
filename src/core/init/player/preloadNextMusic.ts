@@ -2,7 +2,6 @@ import { getMusicUrl } from '@/core/music'
 import { getNextPlayMusicInfo, resetRandomNextMusicInfo } from '@/core/player/player'
 import { checkUrl } from '@/utils/request'
 import playerState from '@/store/player/state'
-import { isCached } from '@/plugins/player/utils'
 
 
 const preloadMusicInfo = {
@@ -25,8 +24,14 @@ const preloadNextMusicUrl = async(curTime: number) => {
     const url = await getMusicUrl({ musicInfo: info.musicInfo }).catch(() => '')
     if (url) {
       console.log('preload url', url)
-      const [cached, available] = await Promise.all([isCached(url), checkUrl(url).then(() => true).catch(() => false)])
-      if (!cached && !available) {
+      // Cache management has been removed from react-native-track-player
+      // const [cached, available] = await Promise.all([isCached(url), checkUrl(url).then(() => true).catch(() => false)])
+      // if (!cached && !available) {
+      //   const url = await getMusicUrl({ musicInfo: info.musicInfo, isRefresh: true }).catch(() => '')
+      //   console.log('preload url refresh', url)
+      // }
+      const available = await checkUrl(url).then(() => true).catch(() => false)
+      if (!available) {
         const url = await getMusicUrl({ musicInfo: info.musicInfo, isRefresh: true }).catch(() => '')
         console.log('preload url refresh', url)
       }
