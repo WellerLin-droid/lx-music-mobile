@@ -177,8 +177,6 @@ android {
                 output.outputFileName =
                         "${applicationName}-v${defaultConfig.versionName}-universal.apk"
             } else {
-                output.versionCodeOverride =
-                        defaultConfig.versionCode * 1000 + versionCodes.get(abi)
                 output.outputFileName =
                         "${applicationName}-v${defaultConfig.versionName}-${abi}.apk"
             }

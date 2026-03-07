@@ -1,7 +1,7 @@
 {
   "name": "lx-music-mobile",
   "version": "1.8.1-WellerLin.2",
-  "versionCode": 74,
+  "versionCode": 74010,
   "private": true,
   "scripts": {
     "dev": "react-native run-android --active-arch-only",
@@ -35,7 +35,7 @@
     "react-native-app"
   ],
   "author": {
-    "name": "WellerLin",
+    "name": "WellerLin-droid",
     "email": "liexiaole@163.com"
   },
   "contributors": [
