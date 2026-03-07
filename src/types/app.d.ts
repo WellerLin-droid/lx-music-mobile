@@ -17,7 +17,6 @@ import type { SettingScreenIds } from '@/screens/Home/Views/Setting'
 // }
 interface GlobalData {
   fontSize: number
-  gettingUrlId: string
 
   // event_app: AppType
   // event_list: ListType
@@ -33,6 +32,8 @@ interface GlobalData {
   isEnableSyncLog: boolean
   isEnableUserApiLog: boolean
   playerTrackId: string
+  gettingUrlId: string
+  isSwitchingTrack: boolean
 
   qualityList: LX.QualityList
   apis: Partial<LX.UserApi.UserApiSources>

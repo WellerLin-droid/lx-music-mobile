@@ -84,3 +84,39 @@ export const useProgress = (autoUpdate = true) => {
 
   return value
 }
+
+export const usePlayedList = () => {
+  const [list, setList] = useState(state.playedList)
+
+  useEffect(() => {
+    const handleUpdate = (playedList: InitState['playedList']) => {
+      if (!isActive()) return
+      setList([...playedList])
+    }
+    setList([...state.playedList])
+    global.state_event.on('playPlayedListChanged', handleUpdate)
+    return () => {
+      global.state_event.off('playPlayedListChanged', handleUpdate)
+    }
+  }, [])
+
+  return list
+}
+
+export const useTempPlayList = () => {
+  const [list, setList] = useState(state.tempPlayList)
+
+  useEffect(() => {
+    const handleUpdate = (tempPlayList: InitState['tempPlayList']) => {
+      if (!isActive()) return
+      setList([...tempPlayList])
+    }
+    setList([...state.tempPlayList])
+    global.state_event.on('playTempPlayListChanged', handleUpdate)
+    return () => {
+      global.state_event.off('playTempPlayListChanged', handleUpdate)
+    }
+  }, [])
+
+  return list
+}

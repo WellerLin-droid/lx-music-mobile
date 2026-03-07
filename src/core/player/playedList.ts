@@ -21,3 +21,10 @@ export const removePlayedList = (index: number) => {
 export const clearPlayedList = () => {
   playerActions.clearPlayedList()
 }
+
+/**
+ * 覆盖已播放列表（用于拖拽排序后同步顺序）
+ */
+export const setPlayedList = (list: LX.Player.PlayMusicInfo[]) => {
+  playerActions.setPlayedList(list)
+}

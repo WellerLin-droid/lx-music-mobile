@@ -1,5 +1,5 @@
-import { memo, useMemo } from 'react'
-import { View } from 'react-native'
+import { memo, useMemo, useRef } from 'react'
+import { TouchableOpacity, View } from 'react-native'
 import { useKeyboard } from '@/utils/hooks'
 
 import Pic from './components/Pic'
@@ -10,6 +10,8 @@ import { createStyle } from '@/utils/tools'
 // import { useSettingValue } from '@/store/setting/hook'
 import { useTheme } from '@/store/theme/hook'
 import { useSettingValue } from '@/store/setting/hook'
+import PlayListModal, { type PlayListModalType } from '@/components/player/PlayListModal'
+import { Icon } from '@/components/common/Icon'
 
 
 export default memo(({ isHome = false }: { isHome?: boolean }) => {
@@ -17,21 +19,30 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
   const { keyboardShown } = useKeyboard()
   const theme = useTheme()
   const autoHidePlayBar = useSettingValue('common.autoHidePlayBar')
+  const playListModalRef = useRef<PlayListModalType>(null)
+
+  const handleOpenPlayList = () => {
+    playListModalRef.current?.show()
+  }
 
   const playerComponent = useMemo(() => (
-    <View style={{ ...styles.container, backgroundColor: theme['c-content-background'] }}>
-      <Pic isHome={isHome} />
-      <View style={styles.center}>
-        <Title isHome={isHome} />
-        {/* <View style={{ ...styles.row, justifyContent: 'space-between' }}>
-          <PlayTime />
-        </View> */}
-        <PlayInfo isHome={isHome} />
+    <>
+      <View style={{ ...styles.container, backgroundColor: theme['c-content-background'] }}>
+        <Pic isHome={isHome} />
+        <View style={styles.center}>
+          <Title isHome={isHome} />
+          <PlayInfo isHome={isHome} />
+        </View>
+        <View style={styles.right}>
+          <ControlBtn />
+          <TouchableOpacity style={styles.playlistBtn} activeOpacity={0.6} onPress={handleOpenPlayList}>
+            <Icon name="dots-vertical" size={18} />
+          </TouchableOpacity>
+        </View>
       </View>
-      <View style={styles.right}>
-        <ControlBtn />
-      </View>
-    </View>
+      <PlayListModal ref={playListModalRef} />
+    </>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [theme, isHome])
 
   // console.log('render pb')
@@ -80,6 +91,13 @@ const styles = createStyle({
     flexShrink: 0,
     paddingLeft: 5,
     paddingRight: 5,
+    gap: 4,
+  },
+  playlistBtn: {
+    width: 34,
+    height: 46,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   // row: {
   //   flexDirection: 'row',

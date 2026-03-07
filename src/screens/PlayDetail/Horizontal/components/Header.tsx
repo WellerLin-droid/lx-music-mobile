@@ -14,6 +14,7 @@ import CommentBtn from './CommentBtn'
 import Btn from './Btn'
 import SettingPopup, { type SettingPopupType } from '../../components/SettingPopup'
 import DesktopLyricBtn from './DesktopLyricBtn'
+import PlayListModal, { type PlayListModalType } from '@/components/player/PlayListModal'
 
 export const HEADER_HEIGHT = scaleSizeH(_HEADER_HEIGHT)
 
@@ -32,12 +33,17 @@ const Title = () => {
 
 export default memo(() => {
   const popupRef = useRef<SettingPopupType>(null)
+  const playListModalRef = useRef<PlayListModalType>(null)
 
   const back = () => {
     void pop(commonState.componentIds.playDetail!)
   }
   const showSetting = () => {
     popupRef.current?.show()
+  }
+
+  const showPlayList = () => {
+    playListModalRef.current?.show()
   }
 
   return (
@@ -49,9 +55,11 @@ export default memo(() => {
         <Title />
         <DesktopLyricBtn />
         <CommentBtn />
+        <Btn icon="dots-vertical" onPress={showPlayList} />
         <Btn icon="slider" onPress={showSetting} />
       </View>
       <SettingPopup ref={popupRef} position="left" direction="horizontal" />
+      <PlayListModal ref={playListModalRef} />
     </View>
   )
 })
