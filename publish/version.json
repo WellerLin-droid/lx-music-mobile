@@ -1,5 +1,5 @@
 {
   "version": "1.8.1-WellerLin.1",
-  "desc": "欢迎使用 LX Music Mobile（Wellerlin Edition）！\n\n- 优化启动协议阅读时间（20 秒 → 5 秒）\n- 移除部分提示弹窗\n\n感谢原作者 lyswhut 的开源贡献！",
+  "desc": "欢迎使用 LX Music Mobile（Wellerlin Edition）！\n\n- 优化部分操作逻辑\n- 内置聚合API音乐源（在线更新）\n\n感谢原作者 lyswhut 的开源贡献！",
   "history": []
 }
